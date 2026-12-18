@@ -1,0 +1,9 @@
+services:
+  soar-lite:
+    build: .
+    container_name: soar-lite-orchestrator
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./soar_data:/app/data
+    restart: unless-stopped

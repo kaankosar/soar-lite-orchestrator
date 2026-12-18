@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAR-Lite | Automated Incident Response</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>⚡ SOAR-Lite — Automated Incident Response</h1>
+            <p class="subtitle">Playbook Engine • Threat Intel Enrichment • Auto-Containment • Dockerized</p>
+        </div>
+        <span class="badge-live">● ORCHESTRATOR READY</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>1. Playbook Tetikle (Manuel IOC veya Saldırı Simülasyonu)</h2>
+            <div class="controls">
+                <input type="text" id="iocInput" placeholder="Örn: 185.220.101.4 veya evil-c2-node.xyz">
+                <select id="iocType">
+                    <option value="ip">IP Adresi</option>
+                    <option value="domain">Domain</option>
+                    <option value="hash">Dosya Hash</option>
+                </select>
+                <button class="btn btn-primary" onclick="triggerManual()">▶ Playbook Çalıştır</button>
+                <button class="btn btn-danger" onclick="simulateAttack()">🚨 Rastgele Saldırı Simüle Et</button>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card"><span>Toplam Vaka</span><strong id="statTotal">0</strong></div>
+            <div class="stat-card"><span>İzole Edilen (CONTAINED)</span><strong id="statContained" class="warn-text">0</strong></div>
+            <div class="stat-card"><span>Kapatılan (CLOSED)</span><strong id="statClosed" class="safe-text">0</strong></div>
+            <div class="stat-card"><span>Engellenen IOC</span><strong id="statBlocked" class="danger-text">0</strong></div>
+        </section>
+
+        <div class="grid-2">
+            <section class="card">
+                <div class="section-head">
+                    <h2>2. Güvenlik Vakaları (Incidents)</h2>
+                    <button class="btn btn-secondary" onclick="refreshAll()">↻ Yenile</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Başlık</th><th>Skor</th><th>Durum</th><th>İşlem</th></tr>
+                        </thead>
+                        <tbody id="incidentsBody">
+                            <tr><td colspan="5" class="muted center">Henüz vaka yok.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>3. Vaka Zaman Çizelgesi (Playbook Timeline)</h2>
+                <div id="timelineBox" class="timeline-box muted">
+                    Detaylarını ve otomatik Playbook adımlarını görmek için sol tablodan bir vakaya tıklayın.
+                </div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2>4. Firewall Tarafından Otomatik Engellenen Göstergeler (Blocked IOCs)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Tarih</th><th>Gösterge (IOC)</th><th>Sebep</th><th>Üretilen Firewall / EDR Kuralı</th></tr>
+                    </thead>
+                    <tbody id="blockedBody">
+                        <tr><td colspan="4" class="muted center">Henüz engellenen gösterge yok.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

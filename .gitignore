@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+soar_data/
+.env
+.DS_Store
